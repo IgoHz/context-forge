@@ -24,9 +24,11 @@ to stderr.
 
 ## Configuration
 
-The memory root is independent of the process working directory. Defaults are
-shown in [.env.example](./.env.example); environment variables are read directly
-by the server (the example file is documentation, not auto-loaded).
+The memory and state roots can be set independently for each project. At
+startup, the server reads `.env` from its working directory when present.
+Project `.env` values override inherited environment values; inherited values
+and built-in defaults are used for settings not specified in the file.
+[.env.example](./.env.example) is a template and is not loaded automatically.
 
 | Variable                      | Default                            | Description                                      |
 | ----------------------------- | ---------------------------------- | ------------------------------------------------ |
@@ -128,10 +130,25 @@ or `analyze`), optional `domains`, `keywords`, `affectedPaths`, `workflowStage`,
 
 ## OpenCode
 
-Build the project and copy/adapt [examples/opencode.jsonc](./examples/opencode.jsonc)
-into your OpenCode configuration. Replace both absolute paths. OpenCode's local
-MCP server starts the production command over stdio. The server is not coupled
-to OpenCode; any MCP-compatible host can use the tools.
+Build the project and put the server command from
+[examples/opencode.jsonc](./examples/opencode.jsonc) in your OpenCode
+configuration. Keep this basic command configuration in the OpenCode config;
+the example's `cwd: "."` makes the MCP process run from the active workspace.
+For each project where you want to use Context Forge, copy
+[.env.example](./.env.example) to that project's root as `.env` and set
+`MEMORY_DIRECTORY`, `MEMORY_STATE_DIRECTORY`, and any other project-specific
+settings there. The server loads that file at startup, so different workspaces
+can use different memory and state locations without duplicating the command.
+Keep each project's `.env` out of version control. OpenCode starts the
+production command over stdio; the server is not coupled to OpenCode, and any
+MCP-compatible host can use the tools.
+
+For prompt-assisted setup, use
+[the global OpenCode configuration prompt](./examples/opencode-global-config.prompt.md)
+once to register the server command, then
+[the project setup prompt](./examples/opencode-project-setup.prompt.md) in each
+project to configure its local `.env` and ignore rules. These are optional
+instructions; the manual setup above remains available.
 
 Use `memory_prepare_context` for ordinary task setup. Use `memory_catalog` to
 inspect available knowledge, `memory_select` to inspect ranking, and

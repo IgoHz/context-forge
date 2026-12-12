@@ -8,6 +8,18 @@ describe("configuration", () => {
     expect(config.defaultTokenBudget).toBe(4000);
     expect(config.stateDirectory).toBe("/workspace/project/.context-forge");
 
+    const workspaceRelative = loadConfig(
+      {
+        MEMORY_DIRECTORY: "./.agent/memory",
+        MEMORY_STATE_DIRECTORY: "../shared-state",
+      },
+      "/workspace/project",
+    );
+    expect(workspaceRelative.memoryDirectory).toBe(
+      "/workspace/project/.agent/memory",
+    );
+    expect(workspaceRelative.stateDirectory).toBe("/workspace/shared-state");
+
     const custom = loadConfig(
       {
         MEMORY_TOKEN_BUDGET: "2000",
