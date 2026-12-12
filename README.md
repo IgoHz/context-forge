@@ -150,6 +150,23 @@ once to register the server command, then
 project to configure its local `.env` and ignore rules. These are optional
 instructions; the manual setup above remains available.
 
+To connect memory retrieval to an existing agent harness, use the
+[workflow integration prompt](./examples/context-forge-workflow-integration.prompt.md).
+It guides an agent to add minimal calls at the project's existing plan, build,
+review, and fix stages without replacing the workflow or assuming OpenCode is
+the only supported harness.
+
+To improve an existing project's memory collection, use the
+[memory refactoring prompt](./examples/context-forge-memory-refactoring.prompt.md).
+It guides an audit and careful cleanup while preserving unique knowledge and
+stable note IDs.
+
+To adapt an existing harness's prompts for extracting durable knowledge from
+completed work, use the
+[harness memory-extraction prompt](./examples/context-forge-extraction-refactoring.prompt.md).
+It guides updates to the in-harness capture workflow so notes follow Context
+Forge's whole-note and YAML-frontmatter format.
+
 Use `memory_prepare_context` for ordinary task setup. Use `memory_catalog` to
 inspect available knowledge, `memory_select` to inspect ranking, and
 `memory_load` to explicitly load known IDs.
