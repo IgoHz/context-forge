@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "context-forge": {
+        "type": "local",
+        "command": ["node", "/absolute/path/to/context-forge/dist/index.js"],
+        "environment": {
+          "MEMORY_DIRECTORY": "/absolute/path/to/your/project/memory",
+          "MEMORY_STATE_DIRECTORY": "/absolute/path/to/your/project/.context-forge",
+          "MEMORY_TOKEN_BUDGET": "4000",
+        },
+      },
+    },
+  },
+}
